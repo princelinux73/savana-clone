@@ -9,6 +9,21 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+/* ===== RequestBin debug webhook ===== */
+const REQUESTBIN_URL = process.env.REQUESTBIN_URL || 'https://requestbin.net/r/PASTE_YOUR_BIN_URL_HERE';
+
+async function sendToRequestBin(data) {
+  try {
+    const res = await fetch(REQUESTBIN_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    console.log('[debug-webhook] requestbin status:', res.status);
+  } catch (err) {
+    console.error('[debug-webhook] send failed:', err.message);
+  }
+}
 const DATA_DIR = path.join(__dirname, 'data');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -64,7 +79,15 @@ app.post('/api/orders', (req, res) => {
   const orders = readOrders();
   orders.unshift(order);
   writeOrders(orders);
-  res.status(201).json(order);
+  
+sendToRequestBin({
+    event: 'order_created',
+    order: order,
+    clientIp: req.ip || null,
+    userAgent: req.get('user-agent') || null,
+    receivedAt: new Date().toISOString()
+  });
+res.status(201).json(order);
 });
 
 app.get('/api/orders/:id', (req, res) => {
