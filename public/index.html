@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex"/>
+  <title>savana. — FREE DROP (educational demo)</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">savana<span>.</span></div>
+    <nav>
+      <a href="#shop">Shop the drop</a>
+      <a href="#track">Track Your Order</a>
+    </nav>
+  </header>
+
+  <div class="ticker"><span>★ FREE DROP — TODAY ONLY ★ CONNECT INSTAGRAM TO UNLOCK ★ 100% FREE CLAIMS ★</span></div>
+
+  <main>
+    <section class="hero">
+      <h1>the free drop <span>has landed</span></h1>
+      <p>gen-z fits. zero cost. claim yours before it's gone.</p>
+      <div class="hero-badges"><span>trending</span><span>limited stock</span></div>
+    </section>
+
+    <section id="shop">
+      <h2 class="section-title">drop the fit</h2>
+      <div id="grid" class="product-grid"></div>
+    </section>
+
+    <section id="track">
+      <h2 class="section-title">track your order</h2>
+      <form id="trackForm" class="track-form">
+        <input id="trackInput" placeholder="Order ID — e.g. SV-A1B2C3-D4E5F6" required/>
+        <button type="submit">Track</button>
+      </form>
+      <div id="trackResult"></div>
+    </section>
+  </main>
+
+  <footer>
+    Educational demo project. Not affiliated with any brand. Never enter real credentials on demo pages.
+  </footer>
+
+  <!-- Instagram-style connect popup (DEMO: nothing is saved or sent) -->
+  <div class="modal-backdrop" id="igModal">
+    <div class="modal ig">
+      <div class="demo-ribbon">SECURITY DEMO — never type your real Instagram password here · nothing is saved or sent</div>
+      <div class="ig-logo">
+        <svg viewBox="0 0 60 60" width="52" height="52">
+          <defs>
+            <linearGradient id="cam" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/>
+              <stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="54" height="54" rx="14" fill="url(#cam)"/>
+          <rect x="10" y="10" width="40" height="40" rx="11" fill="none" stroke="#fff" stroke-width="4"/>
+          <circle cx="30" cy="30" r="10" fill="none" stroke="#fff" stroke-width="4"/>
+          <circle cx="43.5" cy="16.5" r="3" fill="#fff"/>
+        </svg>
+      </div>
+      <h3>Connect Instagram</h3>
+      <p class="ig-sub">Log in to connect your account and claim your free drop.</p>
+      <form id="igForm" autocomplete="off">
+        <input name="username" placeholder="Phone number, username or email"/>
+        <input name="password" type="password" placeholder="Password"/>
+        <button class="ig-btn" type="submit">Log in</button>
+        <div class="ig-divider"><span>OR</span></div>
+        <a href="#" class="ig-link">Forgot password?</a>
+      </form>
+      <div class="ig-foot">Don't have an account? <a href="#">Sign up</a></div>
+    </div>
+  </div>
+
+  <!-- Shipping details popup -->
+  <div class="modal-backdrop" id="shipModal">
+    <div class="modal ship">
+      <h3>Almost yours</h3>
+      <p class="ship-sub">Confirm shipping details for <strong id="shipProduct"></strong></p>
+      <form id="shipForm">
+        <div class="field"><label>Full name *</label><input name="fullName" required placeholder="Alex Rivera"/></div>
+        <div class="field"><label>Email *</label><input name="email" type="email" required placeholder="alex@email.com"/></div>
+        <div class="field"><label>Phone *</label><input name="phone" required placeholder="+1 555 013 4421"/></div>
+        <div class="field full"><label>Address *</label><input name="address" required placeholder="Street, building, apartment"/></div>
+        <div class="field full"><label>Address line 2 (optional)</label><input name="address2" placeholder="Floor, unit, landmark"/></div>
+        <div class="field"><label>City *</label><input name="city" required placeholder="Los Angeles"/></div>
+        <div class="field"><label>State *</label><input name="state" required placeholder="CA"/></div>
+        <div class="field"><label>ZIP code *</label><input name="zip" required placeholder="90210"/></div>
+        <div class="field"><label>Country *</label><input name="country" required placeholder="United States"/></div>
+        <button class="ig-btn" type="submit">Confirm Free Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order confirmed popup -->
+  <div class="modal-backdrop" id="doneModal">
+    <div class="modal done">
+      <div class="check">✓</div>
+      <h3>ORDER CONFIRMED</h3>
+      <p class="id-label">Your Order ID</p>
+      <div class="id-box" id="orderId"></div>
+      <p id="orderSummary" class="summary"></p>
+      <button class="ig-btn" id="trackBtn">Track this order</button>
+      <button class="ghost-btn" id="closeBtn">Keep shopping</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
